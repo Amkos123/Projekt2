@@ -1,10 +1,13 @@
 package edu.pawpal.model;
 
+import org.bson.codecs.pojo.annotations.BsonId;
 import org.bson.types.ObjectId;
 
 import java.time.LocalDate;
 
 public class Adoption {
+    @BsonId
+    ObjectId id;
     private String adoptionId;
     private ObjectId adopterId;
     private ObjectId animalId;
@@ -14,7 +17,8 @@ public class Adoption {
     public Adoption() {
     }
 
-    public Adoption(String adoptionId, ObjectId adopterId, ObjectId animalId, LocalDate adoptionDate, String status) {
+    public Adoption(ObjectId id, String adoptionId, ObjectId adopterId, ObjectId animalId, LocalDate adoptionDate, String status) {
+        this.id = id;
         this.adoptionId = adoptionId;
         this.adopterId = adopterId;
         this.animalId = animalId;
@@ -57,10 +61,17 @@ public class Adoption {
     public String getStatus() {
         return status;
     }
+    public void setId(ObjectId id) {
+        this.id = id;
+    }
+    public ObjectId getId() {
+        return id;
+    }
 
     public void setStatus(String status) {
         this.status = status;
     }
+
 }
 
 

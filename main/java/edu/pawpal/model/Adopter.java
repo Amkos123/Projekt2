@@ -1,8 +1,13 @@
 package edu.pawpal.model;
 
+import org.bson.codecs.pojo.annotations.BsonId;
+import org.bson.types.ObjectId;
+
 import java.time.LocalDate;
 
 public class Adopter {
+    @BsonId
+    ObjectId id;
     private String adopterId;
     private String firstName;
     private String lastName;
@@ -22,9 +27,10 @@ public class Adopter {
     }
 
     //konstuktor sa parametrima
-    public Adopter(String adopterId, String firstName, String lastName, String phone, String email,
+    public Adopter(ObjectId id, String adopterId, String firstName, String lastName, String phone, String email,
                    String address, String city, LocalDate birthDate, HousingType housingType,
                    Boolean hasYard, Boolean hasOtherPets, String note) {
+        this.id = id;
         this.adopterId = adopterId;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -123,6 +129,14 @@ public class Adopter {
     public Boolean getHasOtherPets() {
         return hasOtherPets;
 
+    }
+
+    public void setId(ObjectId id) {
+        this.id = id;
+
+    }
+    public ObjectId getId() {
+        return id;
     }
 
     public void setHasOtherPets(Boolean hasOtherPets) {
